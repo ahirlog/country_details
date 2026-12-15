@@ -1,79 +1,80 @@
 name: country_details
-description: "A new Flutter project."
-# The following line prevents the package from being accidentally published to
-# pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
-
-# The following defines the version and build number for your application.
-# A version number is three numbers separated by dots, like 1.2.43
-# followed by an optional build number separated by a +.
-# Both the version and the builder number may be overridden in flutter
-# build by specifying --build-name and --build-number, respectively.
-# In Android, build-name is used as versionName while build-number used as versionCode.
-# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
-# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
-# Read more about iOS versioning at
-# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-# In Windows, build-name is used as the major, minor, and patch parts
-# of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+description: "Explore every country in the world: regions, rich details, maps, favorites and comparisons."
+publish_to: 'none'
+version: 2.0.0+2
 
 environment:
-  sdk: ^3.6.0
+  sdk: ^3.9.0
+  flutter: ">=3.35.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.8
-  
-  # State Management
-  flutter_riverpod: ^2.4.9
-  riverpod_annotation: ^2.3.3
-  
-  # Networking
-  dio: ^5.4.0
-  api_cache_manager: ^1.0.2
-  
-  # UI Components
-  cached_network_image: ^3.4.1
-  loading_animation_widget: ^1.3.0
-  shimmer: ^3.0.0
-  google_fonts: ^6.1.0
-  flutter_svg: ^2.0.9
-  
-  # Utilities
-  map_launcher: ^3.1.0
-  share_plus: ^7.2.1
-  url_launcher: ^6.2.2
-  intl: ^0.19.0
-  flutter_dotenv: ^5.1.0
-  logger: ^2.0.2+1
+  cupertino_icons: ^2.0.0
+  dio: ^5.11.1
+  cached_network_image: ^4.1.1
+  share_plus: ^13.3.1
+  url_launcher: ^6.3.3
+  intl: ^0.20.3
+  logger: ^2.8.0
+  flutter_riverpod: ^3.5.0
+  riverpod_annotation: ^4.0.8
+  go_router: ^18.2.0
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.12.0
+  shared_preferences: ^2.5.6
+  path_provider: ^2.1.6
+  flutter_animate: ^4.5.2
+  animations: ^3.0.0
+  skeletonizer: ^3.0.0
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
+  connectivity_plus: ^7.3.2
+  collection: ^1.19.1
+  flutter_localizations:
+    sdk: flutter
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
-  build_runner: ^2.4.7
-  riverpod_generator: ^2.3.9
-  
-# The following section is specific to Flutter packages.
+  flutter_lints: ^6.0.0
+  build_runner: ^2.17.1
+  riverpod_generator: ^4.0.10
+  freezed: ^4.0.3
+  json_serializable: ^6.15.2
+  mocktail: ^1.0.5
+  flutter_native_splash: ^2.4.8
+  integration_test:
+    sdk: flutter
+
 flutter:
   uses-material-design: true
+  generate: true
 
   assets:
-    - assets/
-    - assets/icons/
-  #   - images/a_dot_ham.jpeg
+    - assets/images/regions/
+    - assets/data/
 
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
-  #       - asset: fonts/Schyler-Italic.ttf
-  #         style: italic
-  #   - family: Trajan Pro
-  #     fonts:
-  #       - asset: fonts/TrajanPro.ttf
-  #       - asset: fonts/TrajanPro_Bold.ttf
-  #         weight: 700
-  #
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+        - asset: assets/fonts/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Poppins-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/Poppins-Black.ttf
+          weight: 900
+
+flutter_native_splash:
+  color: "#232F34"
+  color_dark: "#121212"
+  image: assets/images/splash_logo.png
+  android_12:
+    color: "#232F34"
+    color_dark: "#121212"
+    image: assets/images/splash_logo.png
