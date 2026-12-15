@@ -15,27 +15,26 @@ Country fakeCountry({
   bool landlocked = false,
   Set<Membership> memberships = const {},
   String subregion = '',
-}) =>
-    Country(
-      code: code,
-      alpha2: alpha2,
-      name: name,
-      officialName: officialName ?? name,
-      continents: continents,
-      region: continents.first,
-      subregion: subregion,
-      capitals: [if (capital.isNotEmpty) Capital(name: capital)],
-      population: population,
-      areaKm2: area,
-      borders: borders,
-      landlocked: landlocked,
-      sovereign: true,
-      unMember: true,
-      memberships: memberships,
-      center: const GeoPoint(lat: 10, lng: 10),
-      languages: const [Language(name: 'Testish', code: 'tst')],
-      currencies: const [Currency(code: 'TST', name: 'Test coin', symbol: 'T')],
-    );
+}) => Country(
+  code: code,
+  alpha2: alpha2,
+  name: name,
+  officialName: officialName ?? name,
+  continents: continents,
+  region: continents.first,
+  subregion: subregion,
+  capitals: [if (capital.isNotEmpty) Capital(name: capital)],
+  population: population,
+  areaKm2: area,
+  borders: borders,
+  landlocked: landlocked,
+  sovereign: true,
+  unMember: true,
+  memberships: memberships,
+  center: const GeoPoint(lat: 10, lng: 10),
+  languages: const [Language(name: 'Testish', code: 'tst')],
+  currencies: const [Currency(code: 'TST', name: 'Test coin', symbol: 'T')],
+);
 
 final germany = fakeCountry(
   code: 'DEU',
@@ -97,9 +96,8 @@ CountriesSnapshot testSnapshot({
   List<Country>? countries,
   DataOrigin origin = DataOrigin.seed,
   DateTime? updatedAt,
-}) =>
-    CountriesSnapshot(
-      countries: countries ?? testCountries,
-      origin: origin,
-      updatedAt: updatedAt,
-    );
+}) => CountriesSnapshot(
+  countries: countries ?? testCountries,
+  origin: origin,
+  updatedAt: updatedAt,
+);

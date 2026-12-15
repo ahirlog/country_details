@@ -44,11 +44,7 @@ void main() {
 
   testWidgets('details renders sections and favorite persists', (tester) async {
     final prefs = await testPrefs();
-    await pumpTestApp(
-      tester,
-      location: '/explore/country/DEU',
-      prefs: prefs,
-    );
+    await pumpTestApp(tester, location: '/explore/country/DEU', prefs: prefs);
     expect(find.text('Germany'), findsWidgets);
 
     await tester.tap(find.byTooltip('Add to favorites').first);
@@ -81,10 +77,11 @@ void main() {
     expect(find.text('France'), findsWidgets);
   });
 
-  testWidgets('compare tray appears once countries are picked',
-      (tester) async {
-    final container =
-        await pumpTestApp(tester, location: '/explore/region/europe');
+  testWidgets('compare tray appears once countries are picked', (tester) async {
+    final container = await pumpTestApp(
+      tester,
+      location: '/explore/region/europe',
+    );
     expect(find.text('2 countries selected'), findsNothing);
 
     container.read(compareControllerProvider.notifier)

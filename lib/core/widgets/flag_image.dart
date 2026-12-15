@@ -61,7 +61,7 @@ class FlagImage extends ConsumerWidget {
           height: height,
           child: Image(
             image: ResizeImage.resizeIfNeeded(
-              width == null ? null : (width! * dpr).round(),
+              width != null && width!.isFinite ? (width! * dpr).round() : null,
               null,
               imageFactory(url),
             ),

@@ -10,11 +10,14 @@ void main() {
   late Map<String, dynamic> canadaJson;
 
   setUpAll(() {
-    final body = jsonDecode(
-      File('test/fixtures/country_v5_canada.json').readAsStringSync(),
-    ) as Map<String, dynamic>;
+    final body =
+        jsonDecode(
+              File('test/fixtures/country_v5_canada.json').readAsStringSync(),
+            )
+            as Map<String, dynamic>;
     final data = body['data'] as Map<String, dynamic>;
-    canadaJson = (data['objects'] as List<dynamic>).first as Map<String, dynamic>;
+    canadaJson =
+        (data['objects'] as List<dynamic>).first as Map<String, dynamic>;
   });
 
   group('CountryMapper with a real v5 record', () {
@@ -36,7 +39,10 @@ void main() {
     test('maps flag palette, languages, currencies and memberships', () {
       final c = CountryMapper.toDomain(CountryDto.fromJson(canadaJson));
       expect(c.flagPalette?.prominent, isNotNull);
-      expect(c.languages.map((l) => l.name), containsAll(['English', 'French']));
+      expect(
+        c.languages.map((l) => l.name),
+        containsAll(['English', 'French']),
+      );
       expect(c.currencies.single.code, 'CAD');
       expect(c.callingCodes, ['+1']);
       expect(c.demonym, 'Canadian');

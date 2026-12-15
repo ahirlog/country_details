@@ -25,12 +25,18 @@ void main() {
       expect(mapError(_response(401)), isA<UnauthorizedFailure>());
       expect(mapError(_response(403)), isA<UnauthorizedFailure>());
       final limited = mapError(
-        _response(429, headers: {
-          'retry-after': ['7'],
-        }),
+        _response(
+          429,
+          headers: {
+            'retry-after': ['7'],
+          },
+        ),
       );
       expect(limited, isA<RateLimitedFailure>());
-      expect((limited as RateLimitedFailure).retryAfter, const Duration(seconds: 7));
+      expect(
+        (limited as RateLimitedFailure).retryAfter,
+        const Duration(seconds: 7),
+      );
       expect(mapError(_response(503)), isA<ServerFailure>());
     });
 
@@ -44,17 +50,21 @@ void main() {
     test('maps timeouts, sockets and parse errors', () {
       final options = RequestOptions(path: '/x');
       expect(
-        mapError(DioException(
-          requestOptions: options,
-          type: DioExceptionType.receiveTimeout,
-        )),
+        mapError(
+          DioException(
+            requestOptions: options,
+            type: DioExceptionType.receiveTimeout,
+          ),
+        ),
         isA<TimeoutFailure>(),
       );
       expect(
-        mapError(DioException(
-          requestOptions: options,
-          type: DioExceptionType.connectionError,
-        )),
+        mapError(
+          DioException(
+            requestOptions: options,
+            type: DioExceptionType.connectionError,
+          ),
+        ),
         isA<NetworkFailure>(),
       );
       expect(mapError(const SocketException('x')), isA<NetworkFailure>());
@@ -70,8 +80,14 @@ void main() {
 
   group('retryPolicy', () {
     test('retries transient failures with backoff, max 3 times', () {
-      expect(retryPolicy(0, const NetworkFailure()), const Duration(milliseconds: 500));
-      expect(retryPolicy(1, const NetworkFailure()), const Duration(seconds: 1));
+      expect(
+        retryPolicy(0, const NetworkFailure()),
+        const Duration(milliseconds: 500),
+      );
+      expect(
+        retryPolicy(1, const NetworkFailure()),
+        const Duration(seconds: 1),
+      );
       expect(retryPolicy(3, const NetworkFailure()), isNull);
     });
 

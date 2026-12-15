@@ -41,29 +41,26 @@ void main() {
 
   test('numeric sorts respect direction', () {
     expect(
-      names(const CountryQuery(sort: CountrySort.population, ascending: false))
-          .first,
+      names(
+        const CountryQuery(sort: CountrySort.population, ascending: false),
+      ).first,
       'Japan',
     );
-    expect(
-      names(const CountryQuery(sort: CountrySort.area)).first,
-      'Austria',
-    );
+    expect(names(const CountryQuery(sort: CountrySort.area)).first, 'Austria');
   });
 
   test('filters combine with AND', () {
-    expect(
-      names(const CountryQuery(filters: {CountryFilter.landlocked})),
-      ['Austria'],
-    );
+    expect(names(const CountryQuery(filters: {CountryFilter.landlocked})), [
+      'Austria',
+    ]);
     expect(
       names(const CountryQuery(filters: {CountryFilter.eu, CountryFilter.g20})),
       ['France', 'Germany'],
     );
-    expect(
-      names(const CountryQuery(filters: {CountryFilter.island})),
-      ["Côte d'Ivoire", 'Japan'],
-    );
+    expect(names(const CountryQuery(filters: {CountryFilter.island})), [
+      "Côte d'Ivoire",
+      'Japan',
+    ]);
   });
 
   test('layoutSignature ignores text but not sort or filters', () {

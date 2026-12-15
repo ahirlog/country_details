@@ -37,7 +37,8 @@ void main() {
   });
 
   test('skips malformed records instead of failing', () {
-    const raw = '{"meta":{"schema":1},"objects":['
+    const raw =
+        '{"meta":{"schema":1},"objects":['
         '{"names":{"common":"Ok"},"codes":{"alpha_2":"OK","alpha_3":"OKK"}},'
         '{"names":42}'
         ']}';
@@ -47,8 +48,14 @@ void main() {
   });
 
   test('throws ParseFailure on garbage', () {
-    expect(() => parseCountriesPayload('not json'), throwsA(isA<ParseFailure>()));
-    expect(() => parseCountriesPayload('{"x":1}'), throwsA(isA<ParseFailure>()));
+    expect(
+      () => parseCountriesPayload('not json'),
+      throwsA(isA<ParseFailure>()),
+    );
+    expect(
+      () => parseCountriesPayload('{"x":1}'),
+      throwsA(isA<ParseFailure>()),
+    );
     expect(
       () => parseCountriesPayload('{"objects":[]}'),
       throwsA(isA<ParseFailure>()),
