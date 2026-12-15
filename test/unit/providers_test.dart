@@ -25,8 +25,9 @@ Future<ProviderContainer> makeContainer({
   return ProviderContainer.test(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(sp),
-      countriesRepositoryProvider
-          .overrideWithValue(repository ?? FakeCountriesRepository()),
+      countriesRepositoryProvider.overrideWithValue(
+        repository ?? FakeCountriesRepository(),
+      ),
     ],
   );
 }
@@ -35,9 +36,14 @@ void main() {
   group('countries', () {
     test('index, lookup, continents and borders', () async {
       final c = await makeContainer();
-      expect((await c.read(countryByCodeProvider('deu').future))?.name, 'Germany');
+      expect(
+        (await c.read(countryByCodeProvider('deu').future))?.name,
+        'Germany',
+      );
       expect(await c.read(countryByCodeProvider('XXX').future), isNull);
-      final asia = await c.read(continentCountriesProvider(Continent.asia).future);
+      final asia = await c.read(
+        continentCountriesProvider(Continent.asia).future,
+      );
       expect(asia.map((e) => e.code), ['JPN']);
       final borders = await c.read(borderCountriesProvider('DEU').future);
       expect(borders.map((e) => e.code), ['AUT', 'FRA']);
@@ -55,8 +61,9 @@ void main() {
       c.read(europe.notifier).setText('ger');
       expect(c.read(countryQueryControllerProvider(allScope)).text, '');
       expect(
-        (await c.read(visibleCountriesProvider(Continent.europe.slug).future))
-            .map((e) => e.name),
+        (await c.read(
+          visibleCountriesProvider(Continent.europe.slug).future,
+        )).map((e) => e.name),
         ['Germany'],
       );
       sub.close();
@@ -64,27 +71,31 @@ void main() {
       expect(c.read(europe).text, '', reason: 'disposed and rebuilt fresh');
     });
 
-    test('re-selecting a sort flips direction; numeric sorts start descending',
-        () async {
-      final c = await makeContainer();
-      final p = countryQueryControllerProvider(allScope);
-      c.listen(p, (_, _) {});
-      c.read(p.notifier).setSort(CountrySort.population);
-      expect(c.read(p).ascending, isFalse);
-      c.read(p.notifier).setSort(CountrySort.population);
-      expect(c.read(p).ascending, isTrue);
-      c.read(p.notifier)
-        ..toggleFilter(CountryFilter.eu)
-        ..toggleFilter(CountryFilter.eu);
-      expect(c.read(p).filters, isEmpty);
-    });
+    test(
+      're-selecting a sort flips direction; numeric sorts start descending',
+      () async {
+        final c = await makeContainer();
+        final p = countryQueryControllerProvider(allScope);
+        c.listen(p, (_, _) {});
+        c.read(p.notifier).setSort(CountrySort.population);
+        expect(c.read(p).ascending, isFalse);
+        c.read(p.notifier).setSort(CountrySort.population);
+        expect(c.read(p).ascending, isTrue);
+        c.read(p.notifier)
+          ..toggleFilter(CountryFilter.eu)
+          ..toggleFilter(CountryFilter.eu);
+        expect(c.read(p).filters, isEmpty);
+      },
+    );
   });
 
   group('favorites & recents', () {
     test('toggle persists and restore re-inserts at index', () async {
-      final c = await makeContainer(prefs: {
-        PrefKeys.favorites: ['FRA'],
-      });
+      final c = await makeContainer(
+        prefs: {
+          PrefKeys.favorites: ['FRA'],
+        },
+      );
       final fav = c.read(favoritesControllerProvider.notifier);
       expect(c.read(favoritesControllerProvider), ['FRA']);
       expect(fav.toggle('DEU'), isTrue);
@@ -148,8 +159,10 @@ void main() {
         origin: DataOrigin.remote,
         updatedAt: DateTime.now(),
       );
-      final repo =
-          FakeCountriesRepository(canRefresh: true, refreshResult: fresh);
+      final repo = FakeCountriesRepository(
+        canRefresh: true,
+        refreshResult: fresh,
+      );
       final c = await makeContainer(repository: repo);
       await c.read(countriesControllerProvider.future);
       final outcome = await c.read(syncControllerProvider.notifier).refresh();
@@ -160,7 +173,10 @@ void main() {
     test('throttles manual refreshes of recent live data', () async {
       final repo = FakeCountriesRepository(
         canRefresh: true,
-        initial: testSnapshot(origin: DataOrigin.remote, updatedAt: DateTime.now()),
+        initial: testSnapshot(
+          origin: DataOrigin.remote,
+          updatedAt: DateTime.now(),
+        ),
       );
       final c = await makeContainer(repository: repo);
       await c.read(countriesControllerProvider.future);
@@ -180,25 +196,36 @@ void main() {
       await c.read(countriesControllerProvider.future);
       final outcome = await c.read(syncControllerProvider.notifier).refresh();
       expect(outcome, RefreshOutcome.failed);
-      expect(c.read(syncControllerProvider).lastFailure, isA<UnauthorizedFailure>());
-      expect((await c.read(countriesProvider.future)).length, testCountries.length);
-    });
-
-    test('revalidateIfStale skips fresh live data and refreshes the seed',
-        () async {
-      final fresh = FakeCountriesRepository(
-        canRefresh: true,
-        initial: testSnapshot(origin: DataOrigin.cache, updatedAt: DateTime.now()),
+      expect(
+        c.read(syncControllerProvider).lastFailure,
+        isA<UnauthorizedFailure>(),
       );
-      final c1 = await makeContainer(repository: fresh);
-      await c1.read(syncControllerProvider.notifier).revalidateIfStale();
-      expect(fresh.refreshCalls, 0);
-
-      final seeded = FakeCountriesRepository(canRefresh: true);
-      final c2 = await makeContainer(repository: seeded);
-      await c2.read(syncControllerProvider.notifier).revalidateIfStale();
-      expect(seeded.refreshCalls, 1);
+      expect(
+        (await c.read(countriesProvider.future)).length,
+        testCountries.length,
+      );
     });
+
+    test(
+      'revalidateIfStale skips fresh live data and refreshes the seed',
+      () async {
+        final fresh = FakeCountriesRepository(
+          canRefresh: true,
+          initial: testSnapshot(
+            origin: DataOrigin.cache,
+            updatedAt: DateTime.now(),
+          ),
+        );
+        final c1 = await makeContainer(repository: fresh);
+        await c1.read(syncControllerProvider.notifier).revalidateIfStale();
+        expect(fresh.refreshCalls, 0);
+
+        final seeded = FakeCountriesRepository(canRefresh: true);
+        final c2 = await makeContainer(repository: seeded);
+        await c2.read(syncControllerProvider.notifier).revalidateIfStale();
+        expect(seeded.refreshCalls, 1);
+      },
+    );
   });
 
   test('theme mode persists', () async {

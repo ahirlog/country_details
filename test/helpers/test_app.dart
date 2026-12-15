@@ -52,8 +52,9 @@ Future<ProviderContainer> pumpTestApp(
   final container = ProviderContainer(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs ?? await testPrefs()),
-      countriesRepositoryProvider
-          .overrideWithValue(repository ?? FakeCountriesRepository()),
+      countriesRepositoryProvider.overrideWithValue(
+        repository ?? FakeCountriesRepository(),
+      ),
       runtimeConfigProvider.overrideWithValue(testRuntimeConfig),
       isOnlineProvider.overrideWith((ref) => Stream.value(true)),
     ],

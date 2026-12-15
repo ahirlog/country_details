@@ -14,22 +14,21 @@ void main() {
   final seed = File('assets/data/countries.v5.json').readAsStringSync();
   final now = DateTime.utc(2026, 12, 2);
   Map<String, dynamic> obj(String name, String a2, String a3) => {
-        'names': {'common': name},
-        'codes': {'alpha_2': a2, 'alpha_3': a3},
-      };
+    'names': {'common': name},
+    'codes': {'alpha_2': a2, 'alpha_3': a3},
+  };
 
   CountriesRepositoryImpl repo(
     FakeLocalSource local, {
     FakeRemoteSource? remote,
     bool key = true,
-  }) =>
-      CountriesRepositoryImpl(
-        local: local,
-        remote: remote ?? FakeRemoteSource(),
-        hasApiKey: key,
-        parser: _syncParse,
-        clock: () => now,
-      );
+  }) => CountriesRepositoryImpl(
+    local: local,
+    remote: remote ?? FakeRemoteSource(),
+    hasApiKey: key,
+    parser: _syncParse,
+    clock: () => now,
+  );
 
   group('load', () {
     test('falls back to the seed when there is no cache', () async {
@@ -44,8 +43,9 @@ void main() {
         source: 'v5',
         generatedAt: now,
       );
-      final snapshot =
-          await repo(FakeLocalSource(seed: seed, cache: cache)).load();
+      final snapshot = await repo(
+        FakeLocalSource(seed: seed, cache: cache),
+      ).load();
       expect(snapshot.origin, DataOrigin.cache);
       expect(snapshot.countries.single.name, 'Cached');
       expect(snapshot.updatedAt, now);
@@ -57,7 +57,8 @@ void main() {
         FakeLocalSource(seed: seed, failCacheRead: true),
         FakeLocalSource(
           seed: seed,
-          cache: '{"meta":{"schema":0},"objects":[{"names":{"common":"Old"},'
+          cache:
+              '{"meta":{"schema":0},"objects":[{"names":{"common":"Old"},'
               '"codes":{"alpha_2":"OO","alpha_3":"OLD"}}]}',
         ),
       ]) {
